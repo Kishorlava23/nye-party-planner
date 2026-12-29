@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pass verification</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><main class="page-wrap narrow"><div class="pass-card">
+  <p class="eyebrow">NYE 2027 · ENTRY CHECK</p><h1 class="page-heading">PASS <span>FOUND</span></h1>
+  <p class="pass-name">{{ participant.name }}</p><p class="pass-id">{{ participant.registration_id }}</p>
+  <p class="fine-print">This registration exists in the event database. Payment status: {{ participant.payment_status }}.</p>
+  <p class="fine-print">Event: 31 December 2026 · Sri RK Traders, Room No. 103</p>
+</div></main></body></html>

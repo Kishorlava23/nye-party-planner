@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin dashboard | NYE 2027</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><nav class="navbar"><a class="logo" href="/">NYE <span>2027</span></a><div class="admin-nav"><span class="nav-text">ADMIN DASHBOARD</span><form method="POST" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-button">LOG OUT</button></form></div></nav>
+<main class="dashboard">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<h1 class="page-heading">EVENT <span>OVERVIEW.</span></h1>
+<div class="stats">
+  <div class="stat"><small>REGISTRATIONS</small><strong>{{ participants|length }}</strong></div>
+  <div class="stat"><small>PAID CONTRIBUTIONS</small><strong>₹{{ "%.2f"|format(total_contributions) }}</strong></div>
+  <div class="stat"><small>PENDING CONTRIBUTIONS</small><strong>₹{{ "%.2f"|format(pending_total) }}</strong></div>
+  <div class="stat"><small>REMAINING BALANCE</small><strong>₹{{ "%.2f"|format(balance) }}</strong></div>
+</div>
+<div class="section-head"><h2>Participants</h2><a class="venue-link" href="{{ url_for('export_csv') }}">EXPORT CSV ↗</a></div>
+{% for p in participants %}
+<section class="participant panel">
+  <div class="participant-top"><div><strong>{{ p.name }}</strong><p class="muted">{{ p.registration_id }} · {{ p.mobile }}</p></div><span class="status">{{ p.payment_status }}</span></div>
+  <div class="participant-grid"><span>Guests: {{ p.guests }}</span><span>Contribution: ₹{{ "%.2f"|format(p.contribution) }}</span><span>Drinks: {{ p.drink_preference }}</span></div>
+  {% if p.special_requests %}<p class="muted">Request: {{ p.special_requests }}</p>{% endif %}
+  <div class="admin-actions">
+    <form method="POST" action="{{ url_for('update_payment', participant_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="payment_status"><option {% if p.payment_status=='Pending' %}selected{% endif %}>Pending</option><option {% if p.payment_status=='Paid' %}selected{% endif %}>Paid</option><option {% if p.payment_status=='Waived' %}selected{% endif %}>Waived</option></select><button class="small-button">UPDATE PAYMENT</button></form>
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('upload_photo', participant_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><button class="small-button">UPLOAD PHOTO & REGENERATE PASS</button></form>
+    <a class="venue-link" href="{{ url_for('pass_view', token=p.pass_token) }}" target="_blank">OPEN PASS ↗</a>
+  </div>
+</section>
+{% else %}<p class="muted">No registrations yet.</p>{% endfor %}
+<div class="section-head"><h2>Expenses</h2></div>
+<form class="expense-form panel" method="POST" action="{{ url_for('add_expense') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Category</label><select name="category"><option>Food</option><option>Drinks</option><option>Decorations</option><option>Other</option></select>
+<label>Description</label><input name="description" maxlength="180" required placeholder="e.g. snacks and dinner">
+<label>Amount (₹)</label><input type="number" name="amount" min="0.01" step="0.01" required>
+<button class="join-button">ADD EXPENSE</button></form>
+<div class="expense-list">{% for e in expenses %}<div class="expense-row"><span>{{ e.category }} · {{ e.description }}</span><strong>₹{{ "%.2f"|format(e.amount) }}</strong></div>{% else %}<p class="muted">No expenses recorded yet.</p>{% endfor %}</div>
+</main></body></html>
