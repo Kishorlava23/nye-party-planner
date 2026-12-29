@@ -1,8 +1,0 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin login | NYE 2027</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
-<body><nav class="navbar"><a class="logo" href="/">NYE <span>2027</span></a><span class="nav-text">ADMIN ACCESS</span></nav>
-<main class="page-wrap narrow"><h1 class="page-heading">ADMIN <span>LOGIN.</span></h1>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
-<form class="registration-form panel" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Username</label><input name="username" autocomplete="username" required>
-<label>Password</label><input type="password" name="password" autocomplete="current-password" required>
-<button class="join-button full" type="submit">SIGN IN →</button></form></main></body></html>
