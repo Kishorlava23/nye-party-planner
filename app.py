@@ -13,6 +13,7 @@ from flask import (
     session, send_file, abort, make_response
 )
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.pool import NullPool
 from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import generate_password_hash, check_password_hash
 from PIL import Image, ImageOps
@@ -231,10 +232,25 @@ def create_app():
             "postgresql://", "postgresql+psycopg://", 1
         )
 
+    # Vercel runs this Flask app in serverless functions. NullPool avoids
+    # keeping process-local database connections open between invocations.
+    engine_options = {}
+    if database_url.startswith("postgresql+psycopg://"):
+        engine_options = {
+            "poolclass": NullPool,
+            "connect_args": {
+                # Transaction Pooler is not compatible with persistent
+                # prepared statements; disable psycopg auto-prepare.
+                "prepare_threshold": None,
+                "sslmode": "require",
+            },
+        }
+
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-only-change-this-secret"),
         SQLALCHEMY_DATABASE_URI=database_url,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
+        SQLALCHEMY_ENGINE_OPTIONS=engine_options,
         PUBLIC_BASE_URL=os.environ.get("PUBLIC_BASE_URL", "http://127.0.0.1:5000"),
         SUPABASE_BUCKET=os.environ.get("SUPABASE_BUCKET", "nye-2027-passes"),
         MAX_CONTENT_LENGTH=MAX_UPLOAD_BYTES,
