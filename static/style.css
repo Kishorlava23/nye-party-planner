@@ -1,1 +1,40 @@
-
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#10101a;--panel:#191925;--gold:#e8c477;--muted:#aaaab8;--line:#51452f}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+a{color:inherit}.navbar{display:flex;justify-content:space-between;align-items:center;padding:26px 8%;gap:16px}
+.logo{font-size:25px;font-weight:800;color:var(--gold);text-decoration:none}.logo span{color:white}
+.nav-text{font-size:10px;letter-spacing:2px;color:#aaa;text-align:right}
+.hero{min-height:83vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 20px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;margin-bottom:22px;text-align:center}
+h1{font-size:clamp(38px,7vw,78px);line-height:1.08;font-weight:900;margin-bottom:22px;text-align:center}
+h1 span,.page-heading span{color:var(--gold)}
+.description{max-width:560px;color:#b8b8c5;line-height:1.8;margin:0 auto 30px;text-align:center}
+.event-details{display:flex;gap:55px;margin-bottom:30px}.event-details div{display:flex;flex-direction:column;gap:8px}
+.event-details strong{font-size:14px}.event-details small{color:var(--gold);letter-spacing:2px;font-size:10px}
+.venue-card{border:1px solid var(--line);background:var(--panel);padding:23px 38px;margin-bottom:30px;min-width:280px;text-align:center}
+.venue-label{color:var(--gold);font-size:10px;letter-spacing:3px;margin-bottom:12px}.venue-card h2{font-size:24px;margin-bottom:8px}
+.venue-address{color:var(--muted);margin-bottom:17px}.venue-link{color:var(--gold);text-decoration:none;font-size:11px;letter-spacing:1.5px;font-weight:bold}
+.venue-link:hover{color:white}
+.join-button,.whatsapp-button{display:inline-block;background:var(--gold);color:var(--bg);border:0;padding:16px 27px;font-weight:bold;letter-spacing:1.3px;text-decoration:none;text-align:center;cursor:pointer;font-size:12px}
+.join-button:hover,.whatsapp-button:hover{background:white;transform:translateY(-2px)}
+.footer-text{margin-top:45px;color:#777;font-size:9px;letter-spacing:2px;text-align:center}
+.page-wrap{max-width:760px;margin:30px auto 70px;padding:20px}.page-wrap.narrow{max-width:540px}
+.page-heading{font-size:clamp(35px,6vw,55px);margin-bottom:14px}
+.registration-form{width:100%;display:flex;flex-direction:column;gap:10px;text-align:left}
+.panel,.pass-card{background:var(--panel);border:1px solid var(--line);padding:25px;margin:14px 0}
+.registration-form label,.expense-form label{color:var(--gold);font-size:12px;margin-top:8px}
+.registration-form input,.registration-form select,.registration-form textarea,.expense-form input,.expense-form select,.admin-actions select,.admin-actions input[type=file]{width:100%;padding:13px;background:#11111b;color:white;border:1px solid #403b35;font-size:14px;border-radius:2px}
+.registration-form input:focus,.registration-form select:focus,.registration-form textarea:focus{outline:1px solid var(--gold)}
+.registration-form textarea{resize:vertical}.full{width:100%;margin-top:14px}.fine-print{font-size:11px;color:#999;line-height:1.7;margin-top:14px;text-align:center}
+.alert{padding:12px 14px;margin:12px 0;border:1px solid var(--line);font-size:13px}.alert.error{color:#ffb1a8}.alert.success{color:#b7e6bd}
+.pass-card{text-align:center;padding:35px 25px}.pass-title{font-size:48px;color:white}.pass-title span{color:var(--gold)}.pass-name{font-size:25px;font-weight:bold;margin:25px 0 8px}.pass-id{color:var(--gold);letter-spacing:2px;font-size:12px}
+.pass-meta{display:flex;flex-direction:column;gap:9px;margin:25px 0;color:#ddd;font-size:11px;letter-spacing:1px}.whatsapp-button{background:#7dcf91;margin-top:10px}
+.dashboard{max-width:1150px;margin:20px auto 70px;padding:0 22px}.dashboard .page-heading{text-align:left;font-size:42px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0 35px}.stat{background:var(--panel);border:1px solid var(--line);padding:18px}.stat small{display:block;color:var(--gold);font-size:9px;letter-spacing:1px;margin-bottom:12px}.stat strong{font-size:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px}.section-head h2{font-size:22px}
+.participant{margin:12px 0}.participant-top{display:flex;justify-content:space-between;gap:12px}.participant-top strong{font-size:17px}.muted{color:var(--muted);font-size:12px;margin-top:7px}.status{color:var(--gold);font-size:11px}
+.participant-grid{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0;font-size:12px;color:#ddd}
+.admin-actions{display:flex;flex-direction:column;gap:10px;margin-top:15px}.admin-actions form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admin-actions select{width:auto;min-width:110px}.admin-actions input[type=file]{max-width:260px;font-size:11px}
+.small-button,.link-button{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 12px;font-size:10px;letter-spacing:1px;cursor:pointer}.link-button{border:0}.admin-nav{display:flex;align-items:center;gap:15px}.admin-nav form{margin:0}
+.expense-form{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:10px;align-items:end}.expense-form label{display:block}.expense-form input,.expense-form select{margin-top:8px}.expense-list{margin-top:12px}.expense-row{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #333;font-size:12px}
+@media(max-width:700px){.navbar{padding:22px 20px}.nav-text{font-size:8px;letter-spacing:1px}.event-details{gap:25px}.event-details strong{font-size:12px}.venue-card{min-width:0;width:100%;max-width:360px;padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.expense-form{grid-template-columns:1fr}.participant-grid{gap:10px}.admin-actions form{align-items:stretch}.admin-actions form>*{width:100%}.footer-text{line-height:2}}
